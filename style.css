@@ -1,0 +1,288 @@
+
+/* GENEL AYARLAR */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b1020;
+    color: #e5e7eb;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.dashboard {
+    width: 90%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px 0;
+}
+
+/* ÜST MENÜ */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #263248;
+    margin-bottom: 35px;
+}
+
+.logo h1 {
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+.logo h1 span {
+    color: #27d7b0;
+}
+
+.logo p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8190a8;
+    margin-top: 6px;
+}
+
+.system-info {
+    display: flex;
+    gap: 25px;
+    color: #27d7b0;
+    font-size: 13px;
+}
+
+/* BÖLÜM BAŞLIKLARI */
+
+section {
+    margin-bottom: 35px;
+}
+
+section h2 {
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #aab7cb;
+    margin-bottom: 18px;
+}
+
+/* ROBOT DURUM KARTI */
+
+.status-card {
+    padding: 30px;
+    border-radius: 12px;
+    background: #151e31;
+    border: 1px solid #334155;
+    border-left: 5px solid #94a3b8;
+    transition: 0.3s;
+}
+
+.status-card span {
+    font-size: 25px;
+}
+
+.status-card h3 {
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.status-card p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* DURUM RENKLERİ */
+
+.idle {
+    border-left-color: #94a3b8;
+}
+
+.processing {
+    border-left-color: #3b82f6;
+}
+
+.unloaded {
+    border-left-color: #22d3ee;
+}
+
+.loaded {
+    border-left-color: #22c55e;
+}
+
+.plc {
+    border-left-color: #eab308;
+}
+
+.turning {
+    border-left-color: #a78bfa;
+}
+
+.error {
+    border-left-color: #ef4444;
+}
+
+.emergency {
+    border-left-color: #b91c1c;
+    background: #35151c;
+}
+
+/* GÖREV KARTLARI */
+
+.task-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.task-card {
+    background: #151e31;
+    border: 1px solid #263248;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.task-card span {
+    color: #8190a8;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.task-card h3 {
+    color: #27d7b0;
+    font-size: 25px;
+    margin-top: 12px;
+}
+
+/* MANUEL KONTROL */
+
+.mode-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: #aab7cb;
+}
+
+.mode-control button {
+    background: #334155;
+    border: none;
+    color: white;
+    padding: 9px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.control-panel {
+    background: #151e31;
+    border: 1px solid #263248;
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.middle-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.control-btn,
+.stop-btn {
+    width: 90px;
+    height: 75px;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    background: #202d43;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: 0.2s;
+}
+
+.control-btn small,
+.stop-btn small {
+    font-size: 10px;
+}
+
+.control-btn:not(:disabled):hover {
+    background: #147f70;
+}
+
+.stop-btn {
+    background: #571d2a;
+    border-color: #ef4444;
+}
+
+.stop-btn:not(:disabled):hover {
+    background: #b91c1c;
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* MESAJ GEÇMİŞİ */
+
+.message-box {
+    background: #151e31;
+    border: 1px solid #263248;
+    border-radius: 12px;
+    padding: 20px;
+    height: 220px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 10px;
+    border-bottom: 1px solid #263248;
+    color: #aab7cb;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+    padding: 25px;
+    border-top: 1px solid #263248;
+}
+
+/* KÜÇÜK EKRANLAR */
+
+@media (max-width: 700px) {
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .task-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard {
+        width: 94%;
+    }
+
+}
+
+#mode-toggle {
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+#mode-toggle:hover {
+    filter: brightness(1.2);
+}

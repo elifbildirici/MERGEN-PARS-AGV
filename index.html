@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MERGEN PARS | AGV Control</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- ÜST MENÜ -->
+        <header class="header">
+            <div class="logo">
+                <h1>MERGEN <span>PARS</span></h1>
+                <p>AUTONOMOUS FORKLIFT CONTROL SYSTEM</p>
+            </div>
+
+            <div class="system-info">
+                <span id="connection-status">● Sistem Hazır</span>
+                <span id="clock">00:00:00</span>
+            </div>
+        </header>
+
+        <!-- ROBOT DURUMU -->
+        <section class="status-section">
+            <h2>ROBOT DURUMU</h2>
+
+            <div id="robot-status" class="status-card idle">
+                <span id="status-icon">●</span>
+                <h3 id="status-text">BEKLEME (IDLE)</h3>
+                <p id="status-description">
+                    Robot yeni görev bekliyor.
+                </p>
+            </div>
+        </section>
+
+        <!-- GÖREV BİLGİLERİ -->
+        <section class="task-section">
+            <h2>GÖREV BİLGİLERİ</h2>
+
+            <div class="task-cards">
+
+                <div class="task-card">
+                    <span>ALMA NOKTASI</span>
+                    <h3 id="pickup-point">A-01</h3>
+                </div>
+
+                <div class="task-card">
+                    <span>BIRAKMA NOKTASI</span>
+                    <h3 id="drop-point">B-04</h3>
+                </div>
+
+                <div class="task-card">
+                    <span>SON OKUNAN QR</span>
+                    <h3 id="qr-code">QR-0001</h3>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MANUEL KONTROL -->
+        <section class="control-section">
+
+            <h2>MANUEL KONTROL</h2>
+
+            <div class="mode-control">
+                <span>Manuel Mod</span>
+                <button id="mode-toggle">KAPALI</button>
+            </div>
+
+            <div class="control-panel">
+
+                <button class="control-btn" data-command="İLERİ" disabled>
+                    ▲
+                    <small>İLERİ</small>
+                </button>
+
+                <div class="middle-controls">
+                    <button class="control-btn" data-command="SOL" disabled>
+                        ◀
+                        <small>SOL</small>
+                    </button>
+
+                    <button class="stop-btn" data-command="DUR" disabled>
+                        ■
+                        <small>DUR</small>
+                    </button>
+
+                    <button class="control-btn" data-command="SAĞ" disabled>
+                        ▶
+                        <small>SAĞ</small>
+                    </button>
+                </div>
+
+                <button class="control-btn" data-command="GERİ" disabled>
+                    ▼
+                    <small>GERİ</small>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- MESAJ GEÇMİŞİ -->
+        <section class="message-section">
+
+            <h2>MESAJ GEÇMİŞİ</h2>
+
+            <div class="message-box" id="message-list">
+                <p class="message">
+                    Sistem başlatıldı.
+                </p>
+            </div>
+
+        </section>
+
+        <footer>
+            MERGEN PARS © 2026 | AGV MONITORING SYSTEM
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
