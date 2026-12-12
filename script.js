@@ -1,7 +1,21 @@
-
 const statusCard = document.getElementById("robot-status");
 const statusText = document.getElementById("status-text");
 const statusIcon = document.getElementById("status-icon");
+const clock = document.getElementById("clock");
+
+function updateClock() {
+    const now = new Date();
+
+    clock.textContent = now.toLocaleTimeString("tr-TR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
 const statusDescription = document.getElementById("status-description");
 
 const pickupPoint = document.getElementById("pickup-point");
